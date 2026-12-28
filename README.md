@@ -15,10 +15,10 @@ The zero-dependency Node static server (`server.mjs`, Node 18+) serves the proje
 
 ## Hosting (GitHub Pages)
 
-- **Live site:** https://motionsfx.github.io/nextgenerations-simulations/
-- **Repository:** https://github.com/MOTIONsfx/nextgenerations-simulations (public)
+- **Live site:** https://next-generation-simulations.github.io/
+- **Repository:** https://github.com/Next-Generation-simulations/next-generation-simulations.github.io (public organization Pages repository)
 - Served straight from the `main` branch root with GitHub Pages and `.nojekyll` (no Jekyll processing, no GitHub Actions workflow needed). Every push to `main` redeploys automatically.
-- All page and asset paths are relative, so the site works correctly from the `/nextgenerations-simulations/` sub-path.
+- All page and asset paths are relative, so the site works from the domain root, a sub-path, or a custom domain later.
 - `server.mjs`, `package.json` and `README.md` are committed for local preview and documentation only; the site itself never requests them.
 - To publish an update: commit the changed files to `main` and push (`git push origin main`). For a custom domain later, add it under Settings → Pages → Custom domain.
 
