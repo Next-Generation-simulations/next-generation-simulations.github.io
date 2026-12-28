@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>777-300ER Development Progress — NextGeneration Simulations</title>
-  <meta name="description" content="Indicative development progress for the freeware NextGeneration 777-300ER for X-Plane 12: 3D modeling, cockpit and systems, flight dynamics, texturing and sounds, and testing.">
+  <title>Studio Roadmap — NextGeneration Simulations</title>
+  <meta name="description" content="The NextGeneration Simulations roadmap: the freeware 777-300ER in active development for X-Plane 12, the announced Cirrus SF50 Vision Jet payware next project not yet in development, and a reserved slot for a future freeware aircraft.">
   <meta name="theme-color" content="#0A0A0A">
   <meta name="color-scheme" content="dark light">
-  <meta property="og:title" content="777-300ER Development Progress — NextGeneration Simulations">
-  <meta property="og:description" content="Indicative development progress for the freeware NextGeneration 777-300ER for X-Plane 12: 3D modeling, cockpit and systems, flight dynamics, texturing and sounds, and testing.">
+  <meta property="og:title" content="Studio Roadmap — NextGeneration Simulations">
+  <meta property="og:description" content="The NextGeneration Simulations roadmap: the freeware 777-300ER in active development for X-Plane 12, the announced Cirrus SF50 Vision Jet payware next project not yet in development, and a reserved slot for a future freeware aircraft.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="NGsim.png">
   <link rel="icon" href="assets/favicon.png" type="image/png">
@@ -116,16 +116,46 @@
         <header class="section-head reveal">
           <div class="section-head__main">
             <p class="kicker mono"><span class="kicker__num">03</span> — Roadmap</p>
-            <h1 class="section__title" id="roadmapTitle"><span class="nowrap">777-300ER</span> Progress.</h1>
+            <h1 class="section__title" id="roadmapTitle">Studio <span class="section__title-soft">Roadmap.</span></h1>
           </div>
-          <p class="section__aside">Indicative estimates for the freeware NextGeneration <span class="nowrap">777-300ER</span>. Not a release schedule.</p>
+          <p class="section__aside">The freeware <span class="nowrap">777-300ER</span> is in active development, the Cirrus SF50 Vision Jet is announced next, and one slot is still reserved. Not a release schedule.</p>
         </header>
 
-        <div class="tracker" data-tracker>
+        <nav class="roadmap-pipeline reveal" aria-label="Projects on the roadmap">
+          <a class="pipeline" href="#progress-777">
+            <span class="pipeline__idx mono">01</span>
+            <span class="pipeline__when mono">In development now</span>
+            <span class="pipeline__name"><span class="nowrap">777-300ER</span></span>
+            <span class="pipeline__meta">Freeware · X-Plane 12</span>
+          </a>
+          <a class="pipeline" href="#project-sf50">
+            <span class="pipeline__idx mono">02</span>
+            <span class="pipeline__when mono">Next project</span>
+            <span class="pipeline__name">Cirrus SF50 Vision Jet</span>
+            <span class="pipeline__meta">Payware · Not in development yet</span>
+          </a>
+          <a class="pipeline" href="#slot-03">
+            <span class="pipeline__idx mono">03</span>
+            <span class="pipeline__when mono">Later</span>
+            <span class="pipeline__name">Upcoming Project 03</span>
+            <span class="pipeline__meta">Freeware · Reserved placeholder</span>
+          </a>
+        </nav>
+
+        <div class="roadmap-block" id="progress-777">
+          <div class="roadmap-block__head reveal">
+            <div>
+              <p class="kicker mono"><span class="kicker__num">01</span> — In development now</p>
+              <h2 class="roadmap-block__title"><span class="nowrap">777-300ER</span> Progress.</h2>
+            </div>
+            <p class="roadmap-block__aside">The freeware NextGeneration <span class="nowrap">777-300ER</span> is the studio's current focus and its only aircraft in active development. These figures are indicative estimates, not a release schedule.</p>
+          </div>
+
+          <div class="tracker" data-tracker>
           <div class="track reveal">
             <div class="track__top">
               <span class="track__idx mono" aria-hidden="true">01</span>
-              <h2 class="track__name">3D Modeling</h2>
+              <h3 class="track__name">3D Modeling</h3>
               <span class="track__state mono">Early work</span>
               <span class="track__pct" data-target="10">10%</span>
             </div>
@@ -136,7 +166,7 @@
           <div class="track reveal">
             <div class="track__top">
               <span class="track__idx mono" aria-hidden="true">02</span>
-              <h2 class="track__name">Cockpit &amp; Systems</h2>
+              <h3 class="track__name">Cockpit &amp; Systems</h3>
               <span class="track__state mono">In progress</span>
               <span class="track__pct" data-target="80">80%</span>
             </div>
@@ -147,7 +177,7 @@
           <div class="track reveal">
             <div class="track__top">
               <span class="track__idx mono" aria-hidden="true">03</span>
-              <h2 class="track__name">Flight Dynamics</h2>
+              <h3 class="track__name">Flight Dynamics</h3>
               <span class="track__state mono">In progress</span>
               <span class="track__pct" data-target="35">35%</span>
             </div>
@@ -158,7 +188,7 @@
           <div class="track reveal">
             <div class="track__top">
               <span class="track__idx mono" aria-hidden="true">04</span>
-              <h2 class="track__name">Texturing &amp; Sounds</h2>
+              <h3 class="track__name">Texturing &amp; Sounds</h3>
               <span class="track__state mono">In progress</span>
               <span class="track__pct" data-target="50">50%</span>
             </div>
@@ -169,7 +199,7 @@
           <div class="track reveal">
             <div class="track__top">
               <span class="track__idx mono" aria-hidden="true">05</span>
-              <h2 class="track__name">Testing</h2>
+              <h3 class="track__name">Testing</h3>
               <span class="track__state mono">Preparation</span>
               <span class="track__pct" data-target="5">5%</span>
             </div>
@@ -177,9 +207,60 @@
               <span class="track__fill" style="--value:5%;--i:4"></span>
             </div>
           </div>
+          </div>
+
+          <p class="fineprint reveal">Figures for the <span class="nowrap">777-300ER</span> are indicative estimates and may change as development continues. A release date is only published once it is confirmed.</p>
         </div>
 
-        <p class="fineprint reveal">Figures are indicative estimates and may change as development continues. A release date is only published once it is confirmed.</p>
+        <div class="roadmap-future reveal">
+          <article class="plan" id="project-sf50" aria-labelledby="planSf50Title">
+            <div class="plan__main">
+              <p class="kicker mono"><span class="kicker__num">02</span> — Next project</p>
+              <div class="plan__tags">
+                <span class="tag tag--warm"><i aria-hidden="true"></i>Next project</span>
+                <span class="tag">Payware</span>
+              </div>
+              <h2 class="plan__title" id="planSf50Title">Cirrus SF50 Vision Jet</h2>
+              <p class="plan__text">The studio's announced next project: the Cirrus SF50 Vision Jet, a single-engine personal jet planned as a payware aircraft for X-Plane 12. It is not in development yet; the freeware <span class="nowrap">777-300ER</span> remains the current focus, and SF50 features, price and timeframe have not been announced.</p>
+              <p class="plan__note">No progress figures are shown for the SF50 because it is not in development yet. Details will be published only once confirmed.</p>
+              <div class="plan__actions">
+                <a class="btn btn--outline btn--sm" href="fleet.html">View in the fleet <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></a>
+              </div>
+            </div>
+            <dl class="plan__facts">
+              <div class="plan__fact"><dt>Simulator</dt><dd>X-Plane 12 (planned)</dd></div>
+              <div class="plan__fact"><dt>License</dt><dd>Payware (planned)</dd></div>
+              <div class="plan__fact"><dt>Aircraft type</dt><dd>Single-engine personal jet</dd></div>
+              <div class="plan__fact"><dt>Status</dt><dd>Announced — not in development yet</dd></div>
+              <div class="plan__fact"><dt>Release date</dt><dd>Not announced</dd></div>
+            </dl>
+          </article>
+
+          <article class="plan" id="slot-03" aria-labelledby="planSlot03Title">
+            <div class="plan__main">
+              <p class="kicker mono"><span class="kicker__num">03</span> — Later</p>
+              <div class="plan__tags">
+                <span class="tag">Freeware</span>
+                <span class="tag tag--muted">Placeholder</span>
+              </div>
+              <h2 class="plan__title" id="planSlot03Title">Upcoming Project 03</h2>
+              <p class="plan__text">Slot 03 is a reserved placeholder for a future freeware aircraft for X-Plane 12. The studio's current focus is the freeware NextGeneration <span class="nowrap">777-300ER</span>, followed by the announced Cirrus SF50 Vision Jet; anything after that will be listed here once confirmed.</p>
+              <p class="plan__note">This is a reserved slot, not an announced product. The aircraft type, features, price and timeframe have not been announced.</p>
+              <div class="plan__actions">
+                <a class="btn btn--outline btn--sm" href="fleet.html">View in the fleet <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></a>
+              </div>
+            </div>
+            <dl class="plan__facts">
+              <div class="plan__fact"><dt>Simulator</dt><dd>X-Plane 12 (planned)</dd></div>
+              <div class="plan__fact"><dt>License</dt><dd>Freeware (planned)</dd></div>
+              <div class="plan__fact"><dt>Aircraft type</dt><dd>Not announced</dd></div>
+              <div class="plan__fact"><dt>Status</dt><dd>Reserved placeholder</dd></div>
+              <div class="plan__fact"><dt>Release date</dt><dd>Not announced</dd></div>
+            </dl>
+          </article>
+        </div>
+
+        <p class="fineprint reveal">Only the <span class="nowrap">777-300ER</span> is in active development, so it is the only project with progress figures. The SF50 is an announced next project but not yet in development; Slot 03 is a reserved placeholder, not an announced product. Details are published only once confirmed, and a release date is only published once it is fixed.</p>
 
         <div class="page-links reveal">
           <a class="text-link" href="777-300er.html"><span aria-hidden="true">←</span> Back to the <span class="nowrap">777-300ER</span></a>
