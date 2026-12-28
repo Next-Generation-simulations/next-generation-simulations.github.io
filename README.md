@@ -1,6 +1,6 @@
 # NextGeneration Simulations — static site
 
-A crisp, editorial, multi-page preview site for **NextGeneration Simulations**, an independent X-Plane 12 studio building high-fidelity freeware and payware aircraft, finished with translucent Apple-glass surfaces over the matte black / warm cream palette. The fleet starts with the freeware **NextGeneration 777-300ER**, presented as the first flagship in active development, with more aircraft to follow. No downloads and no release dates are published.
+A crisp, editorial, multi-page preview site for **NextGeneration Simulations**, an independent X-Plane 12 studio building high-fidelity freeware and payware aircraft, finished with translucent Apple-glass surfaces over the matte black / warm cream palette. The fleet starts with the freeware **NextGeneration 777-300ER**, the first flagship in active development, with the payware **Cirrus SF50 Vision Jet** announced as the next project. No downloads and no release dates are published.
 
 Plain HTML, CSS and JavaScript. No framework, no build step, no package installs.
 
@@ -12,6 +12,15 @@ node server.mjs
 ```
 
 The zero-dependency Node static server (`server.mjs`, Node 18+) serves the project root on port `4173`. Any static file server works; `npm start` and `npm run dev` are aliases for the same command.
+
+## Hosting (GitHub Pages)
+
+- **Live site:** https://motionsfx.github.io/nextgenerations-simulations/
+- **Repository:** https://github.com/MOTIONsfx/nextgenerations-simulations (public)
+- Served straight from the `main` branch root with GitHub Pages and `.nojekyll` (no Jekyll processing, no GitHub Actions workflow needed). Every push to `main` redeploys automatically.
+- All page and asset paths are relative, so the site works correctly from the `/nextgenerations-simulations/` sub-path.
+- `server.mjs`, `package.json` and `README.md` are committed for local preview and documentation only; the site itself never requests them.
+- To publish an update: commit the changed files to `main` and push (`git push origin main`). For a custom domain later, add it under Settings → Pages → Custom domain.
 
 ## Pages
 
