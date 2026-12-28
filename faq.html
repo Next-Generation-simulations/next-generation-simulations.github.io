@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FAQ — NextGeneration Simulations</title>
+  <meta name="description" content="Answers about the NextGeneration 777-300ER: release status, X-Plane 12 only, freeware versus payware, and how to follow development updates.">
+  <meta name="theme-color" content="#0A0A0A">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:title" content="FAQ — NextGeneration Simulations">
+  <meta property="og:description" content="Answers about the NextGeneration 777-300ER: release status, X-Plane 12 only, freeware versus payware, and how to follow development updates.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="NGsim.png">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="NGsim.png" as="image" type="image/png">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    /* Apply the saved settings before first paint so the theme never flashes. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var s = JSON.parse(window.localStorage.getItem('ngs_settings') || '{}') || {};
+        if (s.theme === 'light' || s.theme === 'dark') d.setAttribute('data-theme', s.theme);
+        if (s.pills === 'glass' || s.pills === 'filled') d.setAttribute('data-pills', s.pills);
+        if (s.motion === 'reduced') d.setAttribute('data-motion', 'reduce');
+        if (s.theme === 'light') { var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', '#f4eddc'); }
+      } catch (err) { /* storage blocked: defaults apply */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <noscript><style>
+    /* Without JavaScript the settings dialog and menu overlay cannot open, so hide their
+       triggers and give small screens a compact inline nav instead. */
+    .nav__settings, [data-open-settings] { display: none !important; }
+    @media (max-width: 1100px) {
+      .site-header .nav { display: flex; gap: 8px; padding: 4px 12px; }
+      .site-header .brand { grid-column: auto; }
+      .nav__links { display: flex; grid-column: auto; gap: 10px; margin-left: auto; padding-right: 0; justify-self: auto; }
+      .nav__link { font-size: 9.5px; letter-spacing: 0.08em; }
+      .nav__end { margin-left: 0; }
+      .menu-btn { display: none !important; }
+      .site-header .brand__word { display: none; }
+      .site-header .brand__logo { width: 28px; height: 28px; }
+    }
+    @media (max-width: 360px) {
+      .nav__links { gap: 7px; }
+      .nav__link { font-size: 8.5px; letter-spacing: 0.06em; }
+    }
+  </style></noscript>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Page-wide atmosphere: soft dot + grid texture and a warm horizon/edge glow. -->
+  <div class="atmos" aria-hidden="true">
+    <span class="atmos__grid"></span>
+    <span class="atmos__dots"></span>
+    <span class="atmos__glow atmos__glow--a"></span>
+    <span class="atmos__glow atmos__glow--b"></span>
+  </div>
+
+  <!-- Minimal UI glyphs only: diagonal arrow, down arrow, close. No pictograms. -->
+  <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <symbol id="i-ne" viewBox="0 0 16 16">
+        <path d="M4.25 11.75 11.75 4.25M5.5 4.25h6.25V10.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-down" viewBox="0 0 16 16">
+        <path d="M8 3.25v9.5M3.75 8.5 8 12.75 12.25 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 16 16">
+        <path d="m4 4 8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+
+  <!-- ============================== HEADER ============================== -->
+  <header class="site-header" id="top">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="NextGeneration Simulations — home">
+        <img class="brand__logo" src="NGsim.png" alt="" width="36" height="36" decoding="async">
+        <span class="brand__word">NextGeneration Simulations</span>
+      </a>
+
+      <nav class="nav__links" aria-label="Primary">
+        <a class="nav__link" href="fleet.html">Fleet</a>
+        <a class="nav__link" href="777-300er.html">777-300ER</a>
+        <a class="nav__link" href="roadmap.html">Roadmap</a>
+        <a class="nav__link" href="faq.html" aria-current="page">FAQ</a>
+        <a class="nav__link" href="contact.html">Contact</a>
+        <button class="nav__link nav__settings" type="button" data-open-settings aria-haspopup="dialog">Settings</button>
+      </nav>
+
+      <div class="nav__end">
+        <button class="btn btn--warm btn--sm nav__updates" type="button" data-open-contact data-topic="777-updates" aria-haspopup="dialog">Updates <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></button>
+        <button class="menu-btn" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+          <span class="menu-btn__label">Menu</span>
+          <span class="menu-btn__bars" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============================== FAQ ============================== -->
+    <section class="section section--first faq" id="faq" aria-labelledby="faqTitle">
+      <div class="container faq__grid">
+        <header class="faq__intro reveal">
+          <p class="kicker mono"><span class="kicker__num">04</span> — FAQ</p>
+          <h1 class="section__title" id="faqTitle">Questions,<br><span class="section__title-soft">answered.</span></h1>
+          <p class="faq__aside">The short version: the <span class="nowrap">777-300ER</span> is in active development for X-Plane 12, nothing is downloadable yet, and updates are shared on Discord and the X-Plane.org forums.</p>
+        </header>
+
+        <div class="faq__list reveal">
+          <div class="faq-item is-open">
+            <h2 class="faq__q">
+              <button class="faq__btn" id="faqBtn1" type="button" aria-expanded="true" aria-controls="faqPanel1">
+                <span class="faq__num mono" aria-hidden="true">01</span>
+                <span class="faq__label">When will the Boeing <span class="nowrap">777-300ER</span> be released?</span>
+                <span class="faq__icon" aria-hidden="true"><i></i><i></i></span>
+              </button>
+            </h2>
+            <div class="faq__panel" id="faqPanel1" role="region" aria-labelledby="faqBtn1">
+              <div class="faq__answer">
+                <p>There is no confirmed release date yet. The aircraft is in active development and the progress figures on this site are indicative estimates. A release date is only published once it is fixed; until then, nothing is available to download.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h2 class="faq__q">
+              <button class="faq__btn" id="faqBtn2" type="button" aria-expanded="false" aria-controls="faqPanel2">
+                <span class="faq__num mono" aria-hidden="true">02</span>
+                <span class="faq__label">Will it work in X-Plane 11?</span>
+                <span class="faq__icon" aria-hidden="true"><i></i><i></i></span>
+              </button>
+            </h2>
+            <div class="faq__panel" id="faqPanel2" role="region" aria-labelledby="faqBtn2">
+              <div class="faq__answer">
+                <p>No. NextGeneration Simulations aircraft are built for X-Plane 12 only. There are no plans for an X-Plane 11 version of the <span class="nowrap">777-300ER</span>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h2 class="faq__q">
+              <button class="faq__btn" id="faqBtn3" type="button" aria-expanded="false" aria-controls="faqPanel3">
+                <span class="faq__num mono" aria-hidden="true">03</span>
+                <span class="faq__label">Freeware vs. payware — what is the difference?</span>
+                <span class="faq__icon" aria-hidden="true"><i></i><i></i></span>
+              </button>
+            </h2>
+            <div class="faq__panel" id="faqPanel3" role="region" aria-labelledby="faqBtn3">
+              <div class="faq__answer">
+                <p>Freeware aircraft are released at no cost; payware projects are planned as separate, more detailed releases. The freeware NextGeneration <span class="nowrap">777-300ER</span> is the studio's first flagship and its only aircraft in active development today. The Cirrus SF50 Vision Jet is announced as the next project, a payware aircraft not yet in development, and the second freeware slot is a reserved placeholder, not an announced product.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h2 class="faq__q">
+              <button class="faq__btn" id="faqBtn4" type="button" aria-expanded="false" aria-controls="faqPanel4">
+                <span class="faq__num mono" aria-hidden="true">04</span>
+                <span class="faq__label">How can I follow development updates?</span>
+                <span class="faq__icon" aria-hidden="true"><i></i><i></i></span>
+              </button>
+            </h2>
+            <div class="faq__panel" id="faqPanel4" role="region" aria-labelledby="faqBtn4">
+              <div class="faq__answer">
+                <p>Development updates are shared on the NextGeneration Simulations Discord server and in the <span class="nowrap">777-300ER</span> topic on the X-Plane.org forums — both links open in a new tab and sit in the footer of every page and on the <a class="inline-link" href="contact.html">contact page</a>. You can also open the contact preview from the footer: it runs entirely in your browser and saves the last three notes locally, but it does not send anything to the studio yet.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="page-links reveal">
+          <a class="text-link" href="fleet.html"><span aria-hidden="true">←</span> Explore the fleet</a>
+          <a class="text-link" href="roadmap.html">See the roadmap <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================== FOOTER ============================== -->
+  <footer class="site-footer">
+    <div class="site-footer__glow" aria-hidden="true"></div>
+    <div class="container">
+      <div class="site-footer__main reveal">
+        <div class="site-footer__brand">
+          <a class="brand" href="index.html" aria-label="NextGeneration Simulations — home">
+            <img class="brand__logo" src="NGsim.png" alt="" width="36" height="36" decoding="async">
+            <span class="brand__word">NextGeneration Simulations</span>
+          </a>
+          <p>Independent studio building high-fidelity freeware and payware aircraft for X-Plane 12.</p>
+        </div>
+        <div class="site-footer__pills">
+          <a class="pill-link" href="https://discord.gg/ZW2yQsV9v" target="_blank" rel="noopener noreferrer" aria-label="Discord community (opens in a new tab)">Discord <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></a>
+          <a class="pill-link" href="https://forums.x-plane.org/forums/topic/355685-nextgeneration-simualtions-b777-300er/" target="_blank" rel="noopener noreferrer" aria-label="X-Plane.org forum topic (opens in a new tab)">X-Plane.org <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></a>
+          <button class="pill-link pill-link--solid" type="button" data-open-contact data-topic="general" aria-haspopup="dialog">Contact <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></button>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <p>&copy; <span id="year">2026</span> NextGeneration Simulations. All rights reserved.</p>
+        <nav class="site-footer__nav" aria-label="Footer">
+          <a href="fleet.html">Fleet</a>
+          <a href="777-300er.html">777-300ER</a>
+          <a href="roadmap.html">Roadmap</a>
+          <a href="faq.html">FAQ</a>
+          <a href="contact.html">Contact</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        </nav>
+      </div>
+      <p class="site-footer__legal">Development progress is indicative and subject to change; no release date is confirmed. X-Plane is a trademark of Laminar Research. Boeing and 777 are trademarks of The Boeing Company. NextGeneration Simulations is not affiliated with or endorsed by Laminar Research or The Boeing Company.</p>
+    </div>
+  </footer>
+
+
+  <!-- ============================== MOBILE MENU ============================== -->
+  <div class="mnav" id="mobileNav" aria-hidden="true" inert>
+    <div class="mnav__glow" aria-hidden="true"></div>
+    <div class="mnav__inner">
+      <div class="mnav__top">
+        <a class="brand" href="index.html" data-mnav-link>
+          <img class="brand__logo" src="NGsim.png" alt="" width="36" height="36" decoding="async">
+          <span class="brand__word">NextGeneration Simulations</span>
+        </a>
+        <button class="icon-btn" id="menuClose" type="button" aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+
+      <nav class="mnav__links" aria-label="Mobile">
+        <a class="mnav__link" href="fleet.html" style="--i:0" data-mnav-link><span class="mnav__label">Fleet</span><svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></a>
+        <a class="mnav__link" href="777-300er.html" style="--i:1" data-mnav-link><span class="mnav__label">777-300ER</span><svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></a>
+        <a class="mnav__link" href="roadmap.html" style="--i:2" data-mnav-link><span class="mnav__label">Roadmap</span><svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></a>
+        <a class="mnav__link" href="faq.html" style="--i:3" data-mnav-link aria-current="page"><span class="mnav__label">FAQ</span><svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></a>
+        <a class="mnav__link" href="contact.html" style="--i:4" data-mnav-link><span class="mnav__label">Contact</span><svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></a>
+      </nav>
+
+      <div class="mnav__foot">
+        <div class="mnav__row">
+          <button class="btn btn--warm" type="button" data-open-contact data-topic="777-updates" aria-haspopup="dialog">Updates <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></button>
+          <button class="btn btn--outline" type="button" data-open-settings aria-haspopup="dialog">Settings</button>
+        </div>
+        <a class="btn btn--orange" href="fleet.html" data-mnav-link>Explore Fleet <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- ============================== CONTACT PREVIEW ============================== -->
+  <dialog class="sheet" id="contactDialog" aria-labelledby="contactTitle">
+    <div class="sheet__frame" id="contactFrame">
+      <span class="sheet__glow" aria-hidden="true"></span>
+      <header class="sheet__head">
+        <div>
+          <p class="kicker mono">Contact</p>
+          <h2 class="sheet__title" id="contactTitle">Send a note.</h2>
+        </div>
+        <button class="icon-btn" id="contactClose" type="button" aria-label="Close contact preview"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </header>
+
+      <div class="sheet__scroll" id="contactScroll">
+        <p class="sheet__lede"><span class="nowrap">777-300ER</span> development updates, studio questions or a note about a future project. Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="contactName">Name <span class="req" aria-hidden="true">*</span></label>
+              <input id="contactName" name="name" type="text" autocomplete="name" placeholder="Your name" required aria-describedby="contactNameError">
+              <p class="field__error" id="contactNameError" role="alert" hidden></p>
+            </div>
+            <div class="field">
+              <label for="contactEmail">Email <span class="req" aria-hidden="true">*</span></label>
+              <input id="contactEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-describedby="contactEmailError">
+              <p class="field__error" id="contactEmailError" role="alert" hidden></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="contactTopic">Topic</label>
+            <select id="contactTopic" name="topic">
+              <option value="777-updates">777-300ER development updates</option>
+              <option value="future-project">Future project question</option>
+              <option value="general">General studio question</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <div class="field__top">
+              <label for="contactMessage">Message <span class="req" aria-hidden="true">*</span></label>
+              <span class="field__count mono" id="contactMessageCount" aria-hidden="true">0 / 1200</span>
+            </div>
+            <textarea id="contactMessage" name="message" rows="4" maxlength="1200" placeholder="A short note for the studio…" required aria-describedby="contactMessageError"></textarea>
+            <p class="field__error" id="contactMessageError" role="alert" hidden></p>
+          </div>
+
+          <label class="check" for="contactUpdates">
+            <input id="contactUpdates" name="updates" type="checkbox">
+            <span class="check__box" aria-hidden="true"></span>
+            <span>Also note my interest in <span class="nowrap">777-300ER</span> development updates.</span>
+          </label>
+
+          <p class="contact-form__note">Browser-only preview: nothing is sent anywhere. Valid submissions are saved only in this browser (the last three are kept).</p>
+
+          <div class="contact-form__actions">
+            <button class="btn btn--orange" type="submit">Save preview message <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></button>
+            <button class="btn btn--outline" type="button" data-contact-cancel>Cancel</button>
+          </div>
+        </form>
+
+        <div class="contact-success" id="contactSuccess" tabindex="-1" hidden>
+          <p class="contact-success__flag" id="contactSuccessFlag">Saved in this browser only</p>
+          <h3 class="contact-success__title">Thanks, <span id="contactSuccessName">there</span>.</h3>
+          <p class="contact-success__text" id="contactSuccessText"></p>
+          <dl class="contact-success__summary" id="contactSuccessSummary"></dl>
+          <button class="btn btn--outline" id="contactReset" type="button">Write another message <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+  <!-- ============================== SETTINGS ============================== -->
+  <dialog class="sheet settings" id="settingsDialog" aria-labelledby="settingsTitle">
+    <div class="sheet__frame settings__frame">
+      <span class="sheet__glow" aria-hidden="true"></span>
+      <header class="sheet__head">
+        <div>
+          <p class="kicker mono">Settings</p>
+          <h2 class="sheet__title" id="settingsTitle">Preferences.</h2>
+        </div>
+        <button class="icon-btn" id="settingsClose" type="button" aria-label="Close settings"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </header>
+
+      <div class="settings__body" id="settingsBody">
+        <div class="settings__group" role="group" aria-label="Appearance">
+          <p class="settings__legend mono">Appearance</p>
+          <p class="settings__label" id="setThemeLabel">Theme</p>
+          <p class="settings__desc">Dark is the matte black studio default. Light swaps in warm paper tones from the same palette.</p>
+          <div class="seg" role="radiogroup" aria-labelledby="setThemeLabel">
+            <label><input type="radio" name="ngsTheme" value="dark" data-setting="theme"><span>Dark</span></label>
+            <label><input type="radio" name="ngsTheme" value="light" data-setting="theme"><span>Light</span></label>
+          </div>
+        </div>
+
+        <div class="settings__group" role="group" aria-label="Pill buttons">
+          <p class="settings__legend mono">Pill Buttons</p>
+          <p class="settings__label" id="setPillsLabel">Primary pill style</p>
+          <p class="settings__desc">Filled is the default: solid orange pills. Glass turns primary pills into frosted, warm-outlined pills.</p>
+          <div class="seg" role="radiogroup" aria-labelledby="setPillsLabel">
+            <label><input type="radio" name="ngsPills" value="filled" data-setting="pills"><span>Default Filled</span></label>
+            <label><input type="radio" name="ngsPills" value="glass" data-setting="pills"><span>Glass</span></label>
+          </div>
+        </div>
+
+        <div class="settings__group" role="group" aria-label="Motion">
+          <p class="settings__legend mono">Motion</p>
+          <p class="settings__label" id="setMotionLabel">Motion preference</p>
+          <p class="settings__desc">Standard follows your device's reduced-motion setting. Reduced keeps every element in its final state without animation.</p>
+          <div class="seg" role="radiogroup" aria-labelledby="setMotionLabel">
+            <label><input type="radio" name="ngsMotion" value="standard" data-setting="motion"><span>Standard</span></label>
+            <label><input type="radio" name="ngsMotion" value="reduced" data-setting="motion"><span>Reduced</span></label>
+          </div>
+        </div>
+
+        <p class="settings__note">Saved in this browser only (<span class="mono">ngs_settings</span>). Nothing is sent anywhere.</p>
+
+        <div class="contact-form__actions settings__actions">
+          <button class="btn btn--orange" id="settingsDone" type="button">Done <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></button>
+          <button class="btn btn--outline" id="settingsReset" type="button">Reset to defaults</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
