@@ -39,6 +39,9 @@
   /* ------------------------------------------------------------------------
      Fleet data (honest content only: no invented specs, prices or dates)
      ------------------------------------------------------------------------ */
+  // Community support and development updates live on Discord.
+  const DISCORD_URL = 'https://discord.gg/ZW2yQsV9v';
+
   const FLEET = {
     '777-300er': {
       slot: 'Slot 01 / 03',
@@ -73,8 +76,8 @@
         ['Progress figures', 'Indicative estimates']
       ],
       detailNote: 'Progress figures on this site are indicative estimates and may change as development continues. A release date is only published once it is confirmed.',
-      cta: 'Ask about development updates',
-      topic: '777-updates',
+      cta: 'Follow updates on Discord',
+      ctaHref: DISCORD_URL,
       slotLabel: 'Slot 01 · Freeware flagship',
       page: '777-300er.html'
     },
@@ -112,8 +115,8 @@
         ['Download', 'Not available']
       ],
       detailNote: 'The SF50 is an announced next project, not yet in development. Features, price, timeframe and release date will be published only once confirmed.',
-      cta: 'Ask about future projects',
-      topic: 'future-project',
+      cta: 'Ask on Discord',
+      ctaHref: DISCORD_URL,
       slotLabel: 'Slot 02 · Payware · Next project'
     },
     'slot-03': {
@@ -150,8 +153,8 @@
         ['Download', 'Not available']
       ],
       detailNote: 'This is not an announced product. Details will be published only once a project is confirmed.',
-      cta: 'Ask about future projects',
-      topic: 'future-project',
+      cta: 'Ask on Discord',
+      ctaHref: DISCORD_URL,
       slotLabel: 'Slot 03 · Freeware placeholder'
     }
   };
@@ -189,7 +192,6 @@
      Dialog plumbing (animated close + focus return)
      ------------------------------------------------------------------------ */
   const drawer = $('#aircraftDrawer');
-  const contactDialog = $('#contactDialog');
   const settingsDialog = $('#settingsDialog');
 
   function closeDialogAnimated(dialog, done) {
@@ -215,7 +217,7 @@
   }
 
   function syncOverlayClass() {
-    const anyOpen = !!((drawer && drawer.open) || (contactDialog && contactDialog.open) || (settingsDialog && settingsDialog.open));
+    const anyOpen = !!((drawer && drawer.open) || (settingsDialog && settingsDialog.open));
     document.body.classList.toggle('overlay-open', anyOpen);
   }
 
@@ -330,6 +332,10 @@
 
     drawerNote.textContent = item.detailNote;
     drawerCtaLabel.textContent = item.cta;
+    if (drawerCta) {
+      drawerCta.setAttribute('href', item.ctaHref);
+      drawerCta.setAttribute('aria-label', item.cta + ' (opens in a new tab)');
+    }
     drawerSlot.textContent = item.slotLabel;
 
     // Only aircraft with a dedicated page get the cross-link.
@@ -375,270 +381,6 @@
     drawer.addEventListener('cancel', e => { e.preventDefault(); closeDrawer(); });
     drawer.addEventListener('click', e => { if (e.target === drawer) closeDrawer(); });
     drawer.addEventListener('close', syncOverlayClass);
-
-    if (drawerCta) {
-      drawerCta.addEventListener('click', () => {
-        const item = FLEET[currentDrawerId];
-        if (!item) return;
-        closeDrawer({
-          restoreFocus: false,
-          after: opener => openContact(item.topic, opener || drawerCta)
-        });
-      });
-    }
-  }
-
-  /* ------------------------------------------------------------------------
-     Contact preview (browser-only; nothing is sent)
-     ------------------------------------------------------------------------ */
-  const CONTACT_KEY = 'ngs_contact';
-  const CONTACT_LIMIT = 3;
-  const TOPIC_LABELS = {
-    '777-updates': '777-300ER development updates',
-    'future-project': 'Future project question',
-    'general': 'General studio question'
-  };
-
-  const contactScroll = $('#contactScroll');
-  const contactForm = $('#contactForm');
-  const contactSuccess = $('#contactSuccess');
-  const contactSuccessFlag = $('#contactSuccessFlag');
-  const contactSuccessName = $('#contactSuccessName');
-  const contactSuccessText = $('#contactSuccessText');
-  const contactSuccessSummary = $('#contactSuccessSummary');
-  const contactMessageCount = $('#contactMessageCount');
-  const contactClose = $('#contactClose');
-  const contactReset = $('#contactReset');
-
-  const nameInput = $('#contactName');
-  const emailInput = $('#contactEmail');
-  const topicSelect = $('#contactTopic');
-  const messageInput = $('#contactMessage');
-  const updatesInput = $('#contactUpdates');
-  const nameError = $('#contactNameError');
-  const emailError = $('#contactEmailError');
-  const messageError = $('#contactMessageError');
-
-  let contactOpener = null;
-  let justSaved = false;
-
-  function setFieldError(input, errorNode, message) {
-    if (!input || !errorNode) return;
-    if (message) {
-      input.setAttribute('aria-invalid', 'true');
-      errorNode.textContent = message;
-      errorNode.hidden = false;
-    } else {
-      input.removeAttribute('aria-invalid');
-      errorNode.textContent = '';
-      errorNode.hidden = true;
-    }
-  }
-
-  function updateMessageCount() {
-    if (contactMessageCount && messageInput) {
-      contactMessageCount.textContent = messageInput.value.length + ' / 1200';
-    }
-  }
-
-  function resetContactForm() {
-    if (!contactForm) return;
-    contactForm.reset();
-    setFieldError(nameInput, nameError, '');
-    setFieldError(emailInput, emailError, '');
-    setFieldError(messageInput, messageError, '');
-    updateMessageCount();
-  }
-
-  function showContactFormView() {
-    if (!contactForm || !contactSuccess) return;
-    contactSuccess.hidden = true;
-    contactForm.hidden = false;
-    if (contactScroll) contactScroll.scrollTop = 0;
-  }
-
-  function openContact(topic, opener) {
-    if (!contactDialog) return;
-    contactOpener = opener || document.activeElement;
-    if (justSaved) { resetContactForm(); justSaved = false; }
-    showContactFormView();
-    if (topic && topicSelect) {
-      const exists = $$('option', topicSelect).some(option => option.value === topic);
-      if (exists) topicSelect.value = topic;
-    }
-    contactDialog.classList.remove('is-closing');
-    contactDialog.showModal();
-    document.body.classList.add('overlay-open');
-    if (contactScroll) contactScroll.scrollTop = 0;
-    const desktop = window.matchMedia('(min-width: 720px)').matches;
-    const target = desktop && nameInput ? nameInput : contactClose;
-    if (target) window.setTimeout(() => target.focus({ preventScroll: true }), 70);
-  }
-
-  function closeContact() {
-    closeDialogAnimated(contactDialog, () => {
-      const opener = contactOpener;
-      contactOpener = null;
-      syncOverlayClass();
-      if (opener && document.contains(opener) && typeof opener.focus === 'function') {
-        opener.focus({ preventScroll: true });
-      }
-    });
-  }
-
-  function readContactRecords() {
-    try {
-      const raw = window.localStorage.getItem(CONTACT_KEY);
-      const parsed = raw ? JSON.parse(raw) : [];
-      return Array.isArray(parsed) ? parsed.filter(record => record && typeof record === 'object') : [];
-    } catch (err) {
-      return [];
-    }
-  }
-
-  function saveContactRecord(record) {
-    try {
-      const next = [record].concat(readContactRecords()).slice(0, CONTACT_LIMIT);
-      window.localStorage.setItem(CONTACT_KEY, JSON.stringify(next));
-      return true;
-    } catch (err) {
-      return false;
-    }
-  }
-
-  function formatSavedAt(iso) {
-    const date = new Date(iso);
-    if (isNaN(date.getTime())) return 'Just now';
-    try {
-      return date.toLocaleString(undefined, { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
-    } catch (err) {
-      return date.toISOString().slice(0, 16).replace('T', ' ');
-    }
-  }
-
-  function validateContact() {
-    const invalid = [];
-    const name = nameInput.value.trim();
-    const email = emailInput.value.trim();
-    const message = messageInput.value.trim();
-
-    let msg = '';
-    if (!name) msg = 'Please enter your name.';
-    else if (name.length > 80) msg = 'Please keep your name under 80 characters.';
-    setFieldError(nameInput, nameError, msg);
-    if (msg) invalid.push(nameInput);
-
-    msg = '';
-    if (!email) msg = 'Please enter your email address.';
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) msg = 'That email address doesn\'t look right.';
-    setFieldError(emailInput, emailError, msg);
-    if (msg) invalid.push(emailInput);
-
-    msg = '';
-    if (!message) msg = 'Please write a short message.';
-    else if (message.length < 10) msg = 'Please add a little more detail (at least 10 characters).';
-    setFieldError(messageInput, messageError, msg);
-    if (msg) invalid.push(messageInput);
-
-    return invalid;
-  }
-
-  function renderContactSuccess(record, stored) {
-    if (!contactSuccess) return;
-    contactForm.hidden = true;
-    contactSuccess.hidden = false;
-
-    if (contactSuccessFlag) {
-      contactSuccessFlag.textContent = stored ? 'Saved in this browser only' : 'Preview only — not saved';
-    }
-    if (contactSuccessName) contactSuccessName.textContent = record.name;
-    if (contactSuccessText) {
-      contactSuccessText.textContent = stored
-        ? 'Nothing was sent to the studio. This is a browser-only preview, and your message is stored on this device only — the last three are kept.'
-        : 'Nothing was sent to the studio. This is a browser-only preview, and this browser would not let the preview save your message.';
-    }
-
-    if (contactSuccessSummary) {
-      contactSuccessSummary.textContent = '';
-      const rows = [
-        ['From', record.name],
-        ['Email', record.email],
-        ['Topic', record.topicLabel],
-        ['777-300ER updates', record.updates ? 'Interested' : 'Not requested']
-      ];
-      if (stored) rows.push(['Saved', formatSavedAt(record.savedAt) + ' (local)']);
-      rows.push(['Status', 'Not sent — preview only']);
-
-      rows.forEach(([label, value]) => {
-        const cell = el('div');
-        cell.appendChild(el('dt', null, label));
-        const dd = el('dd');
-        appendCopy(dd, value);
-        cell.appendChild(dd);
-        contactSuccessSummary.appendChild(cell);
-      });
-
-      const wide = el('div', 'summary-wide');
-      wide.appendChild(el('dt', null, 'Message'));
-      const messageDd = el('dd');
-      messageDd.textContent = record.message;
-      wide.appendChild(messageDd);
-      contactSuccessSummary.appendChild(wide);
-    }
-
-    if (contactScroll) contactScroll.scrollTop = 0;
-    contactSuccess.focus({ preventScroll: true });
-  }
-
-  if (contactDialog && contactForm) {
-    contactForm.addEventListener('submit', e => {
-      e.preventDefault();
-      const invalid = validateContact();
-      if (invalid.length) { invalid[0].focus(); return; }
-
-      const name = nameInput.value.trim();
-      const email = emailInput.value.trim();
-      const message = messageInput.value.trim();
-      const topic = topicSelect ? topicSelect.value : 'general';
-      const record = {
-        name: name,
-        email: email,
-        topic: topic,
-        topicLabel: TOPIC_LABELS[topic] || 'General studio question',
-        message: message,
-        updates: !!(updatesInput && updatesInput.checked),
-        savedAt: new Date().toISOString()
-      };
-      const stored = saveContactRecord(record);
-      justSaved = true;
-      renderContactSuccess(record, stored);
-    });
-
-    [[nameInput, nameError], [emailInput, emailError], [messageInput, messageError]].forEach(([input, error]) => {
-      if (!input) return;
-      input.addEventListener('input', () => {
-        if (input.getAttribute('aria-invalid') === 'true') setFieldError(input, error, '');
-        if (input === messageInput) updateMessageCount();
-      });
-    });
-
-    if (contactReset) {
-      contactReset.addEventListener('click', () => {
-        justSaved = false;
-        resetContactForm();
-        showContactFormView();
-        if (nameInput) nameInput.focus({ preventScroll: true });
-      });
-    }
-
-    if (contactClose) contactClose.addEventListener('click', closeContact);
-    const cancelBtn = $('[data-contact-cancel]', contactForm);
-    if (cancelBtn) cancelBtn.addEventListener('click', closeContact);
-
-    contactDialog.addEventListener('cancel', e => { e.preventDefault(); closeContact(); });
-    contactDialog.addEventListener('click', e => { if (e.target === contactDialog) closeContact(); });
-    contactDialog.addEventListener('close', syncOverlayClass);
-    updateMessageCount();
   }
 
   /* ------------------------------------------------------------------------
@@ -864,7 +606,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Global delegated clicks: details triggers, contact triggers, settings
+     Global delegated clicks: details triggers, settings triggers, clear data
      ------------------------------------------------------------------------ */
   document.addEventListener('click', e => {
     const target = e.target instanceof Element ? e.target : null;
@@ -882,18 +624,6 @@
       return;
     }
 
-    const contactTrigger = target.closest('[data-open-contact]');
-    if (contactTrigger) {
-      const topic = contactTrigger.getAttribute('data-topic') || 'general';
-      if (contactTrigger.closest('#mobileNav')) {
-        closeMenu({ restoreFocus: false });
-        openContact(topic, menuToggle);
-      } else {
-        openContact(topic, contactTrigger);
-      }
-      return;
-    }
-
     const settingsTrigger = target.closest('[data-open-settings]');
     if (settingsTrigger) {
       if (settingsTrigger.closest('#mobileNav')) {
@@ -905,16 +635,14 @@
       return;
     }
 
-    const clearTrigger = target.closest('[data-clear-preview]');
+    const clearTrigger = target.closest('[data-clear-settings]');
     if (clearTrigger) {
       let cleared = true;
       try {
-        window.localStorage.removeItem(CONTACT_KEY);
         window.localStorage.removeItem(SETTINGS_KEY);
       } catch (err) { cleared = false; }
-      justSaved = false;
       applySettings(SETTINGS_DEFAULTS, { persist: false, motionChange: settings.motion !== SETTINGS_DEFAULTS.motion });
-      showToast(cleared ? 'Preview messages and settings cleared from this browser.' : 'This browser wouldn\'t let the site clear its local data.');
+      showToast(cleared ? 'Settings cleared from this browser.' : 'This browser wouldn\'t let the site clear its local data.');
       if (typeof clearTrigger.focus === 'function') clearTrigger.focus({ preventScroll: true });
       return;
     }

@@ -94,12 +94,11 @@
         <a class="nav__link" href="777-300er.html">777-300ER</a>
         <a class="nav__link" href="roadmap.html">Roadmap</a>
         <a class="nav__link" href="faq.html" aria-current="page">FAQ</a>
-        <a class="nav__link" href="contact.html">Contact</a>
         <button class="nav__link nav__settings" type="button" data-open-settings aria-haspopup="dialog">Settings</button>
       </nav>
 
       <div class="nav__end">
-        <button class="btn btn--warm btn--sm nav__updates" type="button" data-open-contact data-topic="777-updates" aria-haspopup="dialog">Updates <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></button>
+        <a class="btn btn--warm btn--sm nav__cta" href="https://discord.gg/ZW2yQsV9v" target="_blank" rel="noopener noreferrer" aria-label="Join the NextGeneration Simulations Discord community (opens in a new tab)">Discord <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></a>
         <button class="menu-btn" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
           <span class="menu-btn__label">Menu</span>
           <span class="menu-btn__bars" aria-hidden="true"><i></i><i></i></span>
@@ -175,7 +174,7 @@
             </h2>
             <div class="faq__panel" id="faqPanel4" role="region" aria-labelledby="faqBtn4">
               <div class="faq__answer">
-                <p>Development updates are shared on the NextGeneration Simulations Discord server and in the <span class="nowrap">777-300ER</span> topic on the X-Plane.org forums — both links open in a new tab and sit in the footer of every page and on the <a class="inline-link" href="contact.html">contact page</a>. You can also open the contact preview from the footer: it runs entirely in your browser and saves the last three notes locally, but it does not send anything to the studio yet.</p>
+                <p>Development updates are shared on the NextGeneration Simulations Discord server and in the <span class="nowrap">777-300ER</span> topic on the X-Plane.org forums. Both links open in a new tab and sit in the footer of every page. Those two communities are also where questions and support are handled.</p>
               </div>
             </div>
           </div>
@@ -207,7 +206,6 @@
         <div class="site-footer__pills">
           <a class="pill-link" href="https://discord.gg/ZW2yQsV9v" target="_blank" rel="noopener noreferrer" aria-label="Discord community (opens in a new tab)">Discord <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></a>
           <a class="pill-link" href="https://forums.x-plane.org/forums/topic/355685-nextgeneration-simualtions-b777-300er/" target="_blank" rel="noopener noreferrer" aria-label="X-Plane.org forum topic (opens in a new tab)">X-Plane.org <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></a>
-          <button class="pill-link pill-link--solid" type="button" data-open-contact data-topic="general" aria-haspopup="dialog">Contact <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></button>
         </div>
       </div>
       <div class="site-footer__bottom">
@@ -217,7 +215,6 @@
           <a href="777-300er.html">777-300ER</a>
           <a href="roadmap.html">Roadmap</a>
           <a href="faq.html">FAQ</a>
-          <a href="contact.html">Contact</a>
           <a href="privacy.html">Privacy</a>
           <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
         </nav>
@@ -244,12 +241,11 @@
         <a class="mnav__link" href="777-300er.html" style="--i:1" data-mnav-link><span class="mnav__label">777-300ER</span><svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></a>
         <a class="mnav__link" href="roadmap.html" style="--i:2" data-mnav-link><span class="mnav__label">Roadmap</span><svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></a>
         <a class="mnav__link" href="faq.html" style="--i:3" data-mnav-link aria-current="page"><span class="mnav__label">FAQ</span><svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></a>
-        <a class="mnav__link" href="contact.html" style="--i:4" data-mnav-link><span class="mnav__label">Contact</span><svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></a>
       </nav>
 
       <div class="mnav__foot">
         <div class="mnav__row">
-          <button class="btn btn--warm" type="button" data-open-contact data-topic="777-updates" aria-haspopup="dialog">Updates <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></button>
+          <a class="btn btn--warm" href="https://discord.gg/ZW2yQsV9v" target="_blank" rel="noopener noreferrer" aria-label="Join the NextGeneration Simulations Discord community (opens in a new tab)" data-mnav-link>Discord <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></a>
           <button class="btn btn--outline" type="button" data-open-settings aria-haspopup="dialog">Settings</button>
         </div>
         <a class="btn btn--orange" href="fleet.html" data-mnav-link>Explore Fleet <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></a>
@@ -258,78 +254,6 @@
   </div>
 
 
-
-  <!-- ============================== CONTACT PREVIEW ============================== -->
-  <dialog class="sheet" id="contactDialog" aria-labelledby="contactTitle">
-    <div class="sheet__frame" id="contactFrame">
-      <span class="sheet__glow" aria-hidden="true"></span>
-      <header class="sheet__head">
-        <div>
-          <p class="kicker mono">Contact</p>
-          <h2 class="sheet__title" id="contactTitle">Send a note.</h2>
-        </div>
-        <button class="icon-btn" id="contactClose" type="button" aria-label="Close contact preview"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
-      </header>
-
-      <div class="sheet__scroll" id="contactScroll">
-        <p class="sheet__lede"><span class="nowrap">777-300ER</span> development updates, studio questions or a note about a future project. Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
-
-        <form class="contact-form" id="contactForm" novalidate>
-          <div class="field-row">
-            <div class="field">
-              <label for="contactName">Name <span class="req" aria-hidden="true">*</span></label>
-              <input id="contactName" name="name" type="text" autocomplete="name" placeholder="Your name" required aria-describedby="contactNameError">
-              <p class="field__error" id="contactNameError" role="alert" hidden></p>
-            </div>
-            <div class="field">
-              <label for="contactEmail">Email <span class="req" aria-hidden="true">*</span></label>
-              <input id="contactEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-describedby="contactEmailError">
-              <p class="field__error" id="contactEmailError" role="alert" hidden></p>
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="contactTopic">Topic</label>
-            <select id="contactTopic" name="topic">
-              <option value="777-updates">777-300ER development updates</option>
-              <option value="future-project">Future project question</option>
-              <option value="general">General studio question</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <div class="field__top">
-              <label for="contactMessage">Message <span class="req" aria-hidden="true">*</span></label>
-              <span class="field__count mono" id="contactMessageCount" aria-hidden="true">0 / 1200</span>
-            </div>
-            <textarea id="contactMessage" name="message" rows="4" maxlength="1200" placeholder="A short note for the studio…" required aria-describedby="contactMessageError"></textarea>
-            <p class="field__error" id="contactMessageError" role="alert" hidden></p>
-          </div>
-
-          <label class="check" for="contactUpdates">
-            <input id="contactUpdates" name="updates" type="checkbox">
-            <span class="check__box" aria-hidden="true"></span>
-            <span>Also note my interest in <span class="nowrap">777-300ER</span> development updates.</span>
-          </label>
-
-          <p class="contact-form__note">Browser-only preview: nothing is sent anywhere. Valid submissions are saved only in this browser (the last three are kept).</p>
-
-          <div class="contact-form__actions">
-            <button class="btn btn--orange" type="submit">Save preview message <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></button>
-            <button class="btn btn--outline" type="button" data-contact-cancel>Cancel</button>
-          </div>
-        </form>
-
-        <div class="contact-success" id="contactSuccess" tabindex="-1" hidden>
-          <p class="contact-success__flag" id="contactSuccessFlag">Saved in this browser only</p>
-          <h3 class="contact-success__title">Thanks, <span id="contactSuccessName">there</span>.</h3>
-          <p class="contact-success__text" id="contactSuccessText"></p>
-          <dl class="contact-success__summary" id="contactSuccessSummary"></dl>
-          <button class="btn btn--outline" id="contactReset" type="button">Write another message <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></button>
-        </div>
-      </div>
-    </div>
-  </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -379,7 +303,7 @@
 
         <p class="settings__note">Saved in this browser only (<span class="mono">ngs_settings</span>). Nothing is sent anywhere.</p>
 
-        <div class="contact-form__actions settings__actions">
+        <div class="settings__actions">
           <button class="btn btn--orange" id="settingsDone" type="button">Done <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></button>
           <button class="btn btn--outline" id="settingsReset" type="button">Reset to defaults</button>
         </div>
