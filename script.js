@@ -48,7 +48,7 @@
         { label: 'In development', tone: 'warm', dot: true },
         { label: 'Freeware' }
       ],
-      text: 'Our freeware flagship: a long-haul twinjet built for X-Plane 12. Cockpit and systems are furthest along, followed by texturing and sounds, flight dynamics, 3D modeling and testing. Nothing is downloadable yet.',
+      text: 'Our freeware flagship: a long-haul twinjet built for X-Plane 12. Cockpit and systems are furthest along, followed by 3D modeling, flight dynamics, texturing and sounds, and testing. Nothing is downloadable yet.',
       hint: 'Indicative progress · No download yet',
       specs: [
         ['Simulator', 'X-Plane 12 only'],
@@ -62,7 +62,7 @@
       subtitle: 'NextGeneration 777-300ER · Freeware · X-Plane 12',
       details: [
         'The NextGeneration 777-300ER is our first aircraft: a freeware long-haul twinjet in active development for X-Plane 12.',
-        'Cockpit and systems are the furthest along, with texturing and sounds and flight dynamics following. 3D modeling and testing are still early, so nothing is downloadable yet and no release date has been set.'
+        'Cockpit and systems are furthest along, with 3D modeling and flight dynamics following; texturing and sounds and testing are still early, so nothing is downloadable yet and no release date has been set.'
       ],
       sheet: [
         ['License', 'Freeware'],
@@ -682,12 +682,31 @@
 
   // Bring anything driven by JS classes (reveals, roadmap bars + counters) to its final
   // state so switching motion preference never leaves content hidden or half-drawn.
+  // Targets may be fractional (e.g. 14.3), so show a decimal only when the value has one.
+  function formatTargetPercent(value) {
+    return (Number.isInteger(value) ? String(value) : value.toFixed(1)) + '%';
+  }
+
+  // Switching to Reduced mid-intro must stop GSAP from writing transforms after the fact;
+  // clearing its inline styles lets the static reduced-motion CSS take over cleanly.
+  function stopGsapMotion() {
+    if (!hasGsap) return;
+    try {
+      if (window.ScrollTrigger && typeof window.ScrollTrigger.getAll === 'function') {
+        window.ScrollTrigger.getAll().forEach(trigger => trigger.kill());
+      }
+      window.gsap.globalTimeline.getChildren(true, true, true).forEach(anim => anim.kill());
+      window.gsap.set('.reveal, .status, .hero__sub, .hero__actions, .hero__grid, .hero__dots, .hero__glow, .hero__title .line__inner, .horizon, .horizon__svg, .hero-strip', { clearProps: 'all' });
+    } catch (err) { /* the static reduced-motion CSS still applies */ }
+  }
+
   function settleMotionContent() {
+    if (reduceMotion) stopGsapMotion();
     $$('.reveal').forEach(node => node.classList.add('is-visible'));
     if (tracker) {
       tracker.classList.add('is-filled');
       $$('.track__pct', tracker).forEach(node => {
-        node.textContent = (parseInt(node.getAttribute('data-target'), 10) || 0) + '%';
+        node.textContent = formatTargetPercent(parseFloat(node.getAttribute('data-target')) || 0);
       });
     }
   }
@@ -932,12 +951,14 @@
   function animateCount(node, target) {
     const duration = 1500;
     const start = performance.now();
+    const decimals = Number.isInteger(target) ? 0 : 1;
+    const format = value => (decimals ? value.toFixed(decimals) : String(Math.round(value))) + '%';
     const tick = now => {
       const t = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - t, 3);
-      node.textContent = Math.round(target * eased) + '%';
+      node.textContent = format(target * eased);
       if (t < 1) window.requestAnimationFrame(tick);
-      else node.textContent = target + '%';
+      else node.textContent = format(target);
     };
     window.requestAnimationFrame(tick);
   }
@@ -946,8 +967,8 @@
     if (!tracker || tracker.classList.contains('is-filled')) return;
     tracker.classList.add('is-filled');
     $$('.track__pct', tracker).forEach(node => {
-      const target = parseInt(node.getAttribute('data-target'), 10) || 0;
-      if (reduceMotion) { node.textContent = target + '%'; return; }
+      const target = parseFloat(node.getAttribute('data-target')) || 0;
+      if (reduceMotion) { node.textContent = formatTargetPercent(target); return; }
       animateCount(node, target);
     });
   }
